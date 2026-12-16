@@ -1,19 +1,27 @@
 ﻿
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using System;
 using System.Globalization;
+using System.IO;
 
 namespace EnterpriseIndicators;
 
 public partial class MainWindow : Window
 {
+    private readonly string settingsPath =
+        Path.Combine(AppContext.BaseDirectory, "settings.txt");
+
     public MainWindow()
     {
         InitializeComponent();
 
         CalculateButton.Click += CalculateButton_Click;
         ClearButton.Click += ClearButton_Click;
+
+        LoadSettings();
     }
 
     private void CalculateButton_Click(object? sender, RoutedEventArgs e)
@@ -85,5 +93,67 @@ public partial class MainWindow : Window
     {
         var aboutWindow = new AboutWindow();
         await aboutWindow.ShowDialog(this);
+    }
+
+    private async void SettingsMenu_Click(object? sender, RoutedEventArgs e)
+    {
+        var settingsWindow = new SettingsWindow();
+        await settingsWindow.ShowDialog(this);
+
+        if (settingsWindow.IsApplied)
+        {
+            Width = settingsWindow.SelectedWidth;
+            ApplyBackground(settingsWindow.SelectedBackground);
+            SaveSettings(settingsWindow.SelectedBackground, settingsWindow.SelectedWidth);
+        }
+    }
+
+    private void ApplyBackground(string background)
+    {
+        Background = background switch
+        {
+            "Голубой" => Brushes.LightBlue,
+            "Серый" => Brushes.LightGray,
+            _ => Brushes.White
+        };
+    }
+
+    private void SaveSettings(string background, int width)
+    {
+        try
+        {
+            File.WriteAllText(settingsPath, $"{background}\n{width}");
+        }
+        catch (Exception)
+        {
+            ResultTextBlock.Text = "Не удалось сохранить настройки.";
+        }
+    }
+
+    private void LoadSettings()
+    {
+        try
+        {
+            if (!File.Exists(settingsPath))
+                return;
+
+            string[] lines = File.ReadAllLines(settingsPath);
+
+            if (lines.Length < 2)
+                return;
+
+            string background = lines[0];
+
+            if (!int.TryParse(lines[1], out int width) ||
+                width < 650 || width > 1500)
+                return;
+
+            Width = width;
+            ApplyBackground(background);
+        }
+        catch (Exception)
+        {
+            ResultTextBlock.Text = "Не удалось загрузить настройки. Используются стандартные параметры.";
+        }
     }
 }

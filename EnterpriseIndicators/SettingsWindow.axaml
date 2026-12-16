@@ -1,0 +1,44 @@
+
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="EnterpriseIndicators.SettingsWindow"
+        Title="Настройки"
+        Width="400"
+        Height="300"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+
+    <StackPanel Margin="25" Spacing="15">
+
+        <TextBlock Text="НАСТРОЙКИ ПРИЛОЖЕНИЯ"
+                   FontSize="20"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"/>
+
+        <TextBlock Text="Цвет фона главного окна:"/>
+
+        <ComboBox x:Name="BackgroundComboBox"
+                  SelectedIndex="0">
+            <ComboBoxItem Content="Светлый"/>
+            <ComboBoxItem Content="Голубой"/>
+            <ComboBoxItem Content="Серый"/>
+        </ComboBox>
+
+        <TextBlock Text="Ширина главного окна:"/>
+
+        <TextBox x:Name="WidthTextBox"
+                 Text="750"/>
+
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Spacing="15">
+            <Button Content="Применить"
+                    Width="110"
+                    Click="ApplyButton_Click"/>
+            <Button Content="Отмена"
+                    Width="110"
+                    Click="CancelButton_Click"/>
+        </StackPanel>
+
+    </StackPanel>
+</Window>
