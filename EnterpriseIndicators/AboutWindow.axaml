@@ -1,0 +1,43 @@
+
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="EnterpriseIndicators.AboutWindow"
+        Title="О программе"
+        Width="450"
+        Height="400"
+        MinWidth="400"
+        MinHeight="350"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+
+    <StackPanel Margin="25" Spacing="15">
+        <TextBlock Text="О ПРОГРАММЕ"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"/>
+
+        <Separator/>
+
+        <TextBlock Text="Показатели работы предприятия"
+                   FontSize="18"
+                   FontWeight="Bold"
+                   TextWrapping="Wrap"
+                   HorizontalAlignment="Center"/>
+
+        <TextBlock Text="Назначение: расчёт основных показателей деятельности предприятия."
+                   TextWrapping="Wrap"/>
+
+        <TextBlock Text="Правила работы: введите название предприятия, количество работников и годовую прибыль, выберите операцию и нажмите «Рассчитать»."
+                   TextWrapping="Wrap"/>
+
+        <TextBlock Text="Автор: Чапыгин Дмитрий Андреевич"
+                   TextWrapping="Wrap"/>
+
+        <TextBlock Text="Группа: 24-1387-2"/>
+
+        <Button Content="Закрыть"
+                HorizontalAlignment="Center"
+                Width="120"
+                Click="CloseButton_Click"/>
+    </StackPanel>
+</Window>

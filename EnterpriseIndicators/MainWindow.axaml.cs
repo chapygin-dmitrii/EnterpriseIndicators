@@ -81,9 +81,9 @@ public partial class MainWindow : Window
         Close();
     }
 
-    private void AboutMenu_Click(object? sender, RoutedEventArgs e)
+    private async void AboutMenu_Click(object? sender, RoutedEventArgs e)
     {
-        ResultTextBlock.Text =
-            "Показатели работы предприятия\nПриложение предназначено для расчёта показателей предприятия.\nАвтор: Чапыгин Дмитрий Андреевич.";
+        var aboutWindow = new AboutWindow();
+        await aboutWindow.ShowDialog(this);
     }
 }
