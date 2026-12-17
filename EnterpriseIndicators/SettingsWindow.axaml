@@ -18,11 +18,12 @@
         <TextBlock Text="Цвет фона главного окна:"/>
 
         <ComboBox x:Name="BackgroundComboBox"
-                  SelectedIndex="0">
-            <ComboBoxItem Content="Светлый"/>
-            <ComboBoxItem Content="Голубой"/>
-            <ComboBoxItem Content="Серый"/>
-        </ComboBox>
+          SelectedIndex="0">
+    <ComboBoxItem Content="Светлый"/>
+    <ComboBoxItem Content="Голубой"/>
+    <ComboBoxItem Content="Серый"/>
+    <ComboBoxItem Content="Зелёный"/>
+</ComboBox>
 
         <TextBlock Text="Ширина главного окна:"/>
 

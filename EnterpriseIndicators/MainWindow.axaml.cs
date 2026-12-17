@@ -114,7 +114,8 @@ public partial class MainWindow : Window
         {
             "Голубой" => Brushes.LightBlue,
             "Серый" => Brushes.LightGray,
-            _ => Brushes.White
+            "Зелёный" => new SolidColorBrush(Color.Parse("#C8E6C9")),
+            _ => new SolidColorBrush(Color.Parse("#C8E6C9"))
         };
     }
 
@@ -143,6 +144,13 @@ public partial class MainWindow : Window
                 return;
 
             string background = lines[0];
+
+            if (background != "Голубой" &&
+                background != "Серый" &&
+                background != "Зелёный")
+            {
+                background = "Зелёный";
+            }
 
             if (!int.TryParse(lines[1], out int width) ||
                 width < 650 || width > 1500)
